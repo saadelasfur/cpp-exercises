@@ -8,8 +8,17 @@
 #include "main.hpp"
 
 int main() {
+    bool playAgain;
+
     printGameIntro();
-    playNumberGuesser();
+    while (true) {
+        playNumberGuesser();
+
+        playAgain = getReplayStatus();
+        if (!playAgain) {
+            break;
+        }
+    }
     printGameOutro();
     return 0;
 }
@@ -70,4 +79,21 @@ int readNumber(const std::string &prompt) {
             std::cout << "Invalid input!\n";
         }
     }
+}
+
+bool getReplayStatus() {
+    std::string answer;
+
+    do {
+        std::cout << "\nDo you want to play again? (y/n): ";
+        std::cin >> answer;
+
+        if (answer == "y" || answer == "Y") {
+            return true;
+        } else if (answer == "n" || answer == "N") {
+            return false;
+        } else {
+            std::cout << "Invalid input. Please enter 'y' or 'n'\n";
+        }
+    } while (true);
 }

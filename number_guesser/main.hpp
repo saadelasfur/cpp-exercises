@@ -15,5 +15,6 @@ void printGameIntro();
 void printGameOutro();
 int getRandomNumber(int range);
 int readNumber(const std::string &prompt);
+bool getReplayStatus();
 
 #endif // MAIN_HPP
