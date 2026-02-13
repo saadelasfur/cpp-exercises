@@ -1,6 +1,9 @@
 # C++ Projects
 A collection of small C++ projects and programs.
 
+## Projects
+- **Number Guesser game**
+
 ## Requirements
 - C++ compiler (g++)
 
