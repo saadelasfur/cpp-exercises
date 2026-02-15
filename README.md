@@ -3,6 +3,7 @@ A collection of small C++ projects and programs.
 
 ## Projects
 - **Number Guesser game**
+- **Rock Paper Scissors game**
 
 ## Requirements
 - C++ compiler (g++)
