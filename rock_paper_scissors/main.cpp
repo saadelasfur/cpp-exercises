@@ -83,7 +83,7 @@ void playRockPaperScissors() {
 }
 
 char getPlayerMove() {
-    char playerMove;
+    char playerMove = 'n';
 
     do {
         std::cout << "Use \"r\" for Rock, \"p\" for Paper and \"s\" for Scissors\n";
@@ -98,6 +98,8 @@ char getPlayerMove() {
             std::cout << "Invalid input!\n\n";
         }
     } while (playerMove != 'r' && playerMove != 'p' && playerMove != 's');
+
+    return playerMove;
 }
 
 char getComputerMove() {
@@ -112,6 +114,8 @@ char getComputerMove() {
         case 3:
             return 's';
     }
+
+    return 'n';
 }
 
 int getRandomNumber(int range) {
