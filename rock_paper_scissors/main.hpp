@@ -15,6 +15,7 @@ char getPlayerMove();
 char getComputerMove();
 int getRandomNumber(int range);
 bool getReplayStatus();
+void printGameResult(const char &player, const char &computer);
 void printGameIntro();
 void printGameOutro();
 

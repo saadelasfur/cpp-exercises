@@ -55,31 +55,7 @@ void playRockPaperScissors() {
     std::cout << "\nYour move: " << playerMoveLong << "\n";
     std::cout << "Computer's move: " << computerMoveLong << "\n";
 
-    if (playerMove == 'r') {
-        if (computerMove == 'r') {
-            std::cout << "There's no winner, it's a tie!\n";
-        } else if (computerMove == 'p') {
-            std::cout << "Computer wins!\n";
-        } else if (computerMove == 's') {
-            std::cout << "You win!\n";
-        }
-    } else if (playerMove == 'p') {
-        if (computerMove == 'r') {
-            std::cout << "You win!\n";
-        } else if (computerMove == 'p') {
-            std::cout << "There's no winner, it's a tie!\n";
-        } else if (computerMove == 's') {
-            std::cout << "Computer wins!\n";
-        }
-    } else if (playerMove == 's') {
-        if (computerMove == 'r') {
-            std::cout << "Computer wins!\n";
-        } else if (computerMove == 'p') {
-            std::cout << "You win!\n";
-        } else if (computerMove == 's') {
-            std::cout << "There's no winner, it's a tie!\n";
-        }
-    }
+    printGameResult(playerMove, computerMove);
 }
 
 char getPlayerMove() {
@@ -141,6 +117,38 @@ bool getReplayStatus() {
             std::cout << "Invalid input. Please enter 'y' or 'n'\n";
         }
     } while (true);
+}
+
+void printGameResult(const char &player, const char &computer) {
+    switch (player) {
+        case 'r':
+            if (computer == 'r') {
+                std::cout << "There's no winner, it's a tie!\n";
+            } else if (computer == 'p') {
+                std::cout << "Computer wins!\n";
+            } else if (computer == 's') {
+                std::cout << "You win!\n";
+            }
+            break;
+        case 'p':
+            if (computer == 'r') {
+                std::cout << "You win!\n";
+            } else if (computer == 'p') {
+                std::cout << "There's no winner, it's a tie!\n";
+            } else if (computer == 's') {
+                std::cout << "Computer wins!\n";
+            }
+            break;
+        case 's':
+            if (computer == 'r') {
+                std::cout << "Computer wins!\n";
+            } else if (computer == 'p') {
+                std::cout << "You win!\n";
+            } else if (computer == 's') {
+                std::cout << "There's no winner, it's a tie!\n";
+            }
+            break;
+    }
 }
 
 void printGameIntro() {
