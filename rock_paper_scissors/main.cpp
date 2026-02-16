@@ -10,18 +10,18 @@
 int main() {
     bool playAgain;
 
-    printGameIntro();
+    Logging::printGameIntro();
     do {
-        playRockPaperScissors();
-        playAgain = getReplayStatus();
+        Game::playRockPaperScissors();
+        playAgain = Game::getReplayStatus();
     } while (playAgain);
-    printGameOutro();
+    Logging::printGameOutro();
     return 0;
 }
 
-void playRockPaperScissors() {
+void Game::playRockPaperScissors() {
     char playerMove;
-    playerMove = getPlayerMove();
+    playerMove = Game::getPlayerMove();
 
     std::string playerMoveLong;
     switch (playerMove) {
@@ -37,7 +37,7 @@ void playRockPaperScissors() {
     }
 
     char computerMove;
-    computerMove = getComputerMove();
+    computerMove = Game::getComputerMove();
 
     std::string computerMoveLong;
     switch (computerMove) {
@@ -55,10 +55,10 @@ void playRockPaperScissors() {
     std::cout << "\nYour move: " << playerMoveLong << "\n";
     std::cout << "Computer's move: " << computerMoveLong << "\n";
 
-    printGameResult(playerMove, computerMove);
+    Game::printGameResult(playerMove, computerMove);
 }
 
-char getPlayerMove() {
+char Game::getPlayerMove() {
     char playerMove = 'n';
 
     do {
@@ -78,10 +78,10 @@ char getPlayerMove() {
     return playerMove;
 }
 
-char getComputerMove() {
+char Game::getComputerMove() {
     int random;
 
-    random = getRandomNumber(3);
+    random = Utils::getRandomNumber(3);
     switch (random) {
         case 1:
             return 'r';
@@ -94,15 +94,7 @@ char getComputerMove() {
     return 'n';
 }
 
-int getRandomNumber(int range) {
-    int num;
-
-    srand(time(NULL));
-    num = (rand() % range) + 1;
-    return num;
-}
-
-bool getReplayStatus() {
+bool Game::getReplayStatus() {
     std::string answer;
 
     do {
@@ -119,7 +111,7 @@ bool getReplayStatus() {
     } while (true);
 }
 
-void printGameResult(const char &player, const char &computer) {
+void Game::printGameResult(const char &player, const char &computer) {
     switch (player) {
         case 'r':
             if (computer == 'r') {
@@ -149,12 +141,4 @@ void printGameResult(const char &player, const char &computer) {
             }
             break;
     }
-}
-
-void printGameIntro() {
-    std::cout << "****** Rock-Paper-Scissors Game ******\n";
-}
-
-void printGameOutro() {
-    std::cout << "********* Thanks for playing! ********\n";
 }

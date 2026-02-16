@@ -10,13 +10,35 @@
 #include <cstdlib>
 #include <ctime>
 
-void playRockPaperScissors();
-char getPlayerMove();
-char getComputerMove();
-int getRandomNumber(int range);
-bool getReplayStatus();
-void printGameResult(const char &player, const char &computer);
-void printGameIntro();
-void printGameOutro();
+class Logging {
+    public:
+        static void printGameIntro() {
+            std::cout << "****** Rock-Paper-Scissors Game ******\n";
+        }
+
+        static void printGameOutro() {
+            std::cout << "********* Thanks for playing! ********\n";
+        }
+};
+
+class Utils {
+    public:
+        static int getRandomNumber(int range) {
+            int num;
+
+            srand(time(NULL));
+            num = (rand() % range) + 1;
+            return num;
+        }
+};
+
+class Game {
+    public:
+        static void playRockPaperScissors();
+        static char getPlayerMove();
+        static char getComputerMove();
+        static bool getReplayStatus();
+        static void printGameResult(const char &player, const char &computer);
+};
 
 #endif // MAIN_HPP
