@@ -10,29 +10,29 @@
 int main() {
     bool playAgain;
 
-    printGameIntro();
+    Logging::printGameIntro();
     while (true) {
-        playNumberGuesser();
+        Game::playNumberGuesser();
 
-        playAgain = getReplayStatus();
+        playAgain = Game::getReplayStatus();
         if (!playAgain) {
             break;
         }
     }
-    printGameOutro();
+    Logging::printGameOutro();
     return 0;
 }
 
-void playNumberGuesser() {
+void Game::playNumberGuesser() {
     int range;
-    range = readNumber("Enter a number range: ");
+    range = Utils::readNumber("Enter a number range: ");
 
     int computerNumber;
-    computerNumber = getRandomNumber(range);
+    computerNumber = Utils::getRandomNumber(range);
 
     int guess;
     do {
-        guess = readNumber("Enter your guess: ");
+        guess = Utils::readNumber("Enter your guess: ");
         if (guess > range) {
             std::cout << "Input must be between 0 and " << range << "!\n";
         }
@@ -46,42 +46,7 @@ void playNumberGuesser() {
         : std::cout << "Your guess is incorrect!\n";
 }
 
-void printGameIntro() {
-    std::cout << "------ Number Guesser Game ------\n";
-}
-
-void printGameOutro() {
-    std::cout << "------ Thanks for playing! ------\n";
-}
-
-int getRandomNumber(int range) {
-    int num;
-
-    srand(time(NULL));
-    num = (rand() % range) + 1;
-    return num;
-}
-
-int readNumber(const std::string &prompt) {
-    int value;
-
-    while (true) {
-        std::cout << prompt;
-
-        if (std::cin >> value) {
-            if (value >= 0) {
-                return value;
-            }
-            std::cout << "Input must be greater than or equal to zero!\n";
-        } else {
-            std::cin.clear();
-            std::cin.ignore(10000, '\n');
-            std::cout << "Invalid input!\n";
-        }
-    }
-}
-
-bool getReplayStatus() {
+bool Game::getReplayStatus() {
     std::string answer;
 
     do {
