@@ -37,6 +37,7 @@ class Game {
         static void playRockPaperScissors();
         static char getPlayerMove();
         static char getComputerMove();
+        static std::string getMoveLong(char move);
         static bool getReplayStatus();
         static void printGameResult(const char &player, const char &computer);
 };

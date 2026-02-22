@@ -24,33 +24,13 @@ void Game::playRockPaperScissors() {
     playerMove = Game::getPlayerMove();
 
     std::string playerMoveLong;
-    switch (playerMove) {
-        case 'r':
-            playerMoveLong = "Rock";
-            break;
-        case 'p':
-            playerMoveLong = "Paper";
-            break;
-        case 's':
-            playerMoveLong = "Scissors";
-            break;
-    }
+    playerMoveLong = Game::getMoveLong(playerMove);
 
     char computerMove;
     computerMove = Game::getComputerMove();
 
     std::string computerMoveLong;
-    switch (computerMove) {
-        case 'r':
-            computerMoveLong = "Rock";
-            break;
-        case 'p':
-            computerMoveLong = "Paper";
-            break;
-        case 's':
-            computerMoveLong = "Scissors";
-            break;
-    }
+    computerMoveLong = Game::getMoveLong(computerMove);
 
     std::cout << "\nYour move: " << playerMoveLong << "\n";
     std::cout << "Computer's move: " << computerMoveLong << "\n";
@@ -92,6 +72,19 @@ char Game::getComputerMove() {
     }
 
     return 'n';
+}
+
+std::string Game::getMoveLong(char move) {
+    switch (move) {
+        case 'r':
+            return "Rock";
+        case 'p':
+            return "Paper";
+        case 's':
+            return "Scissors";
+    }
+
+    return "None";
 }
 
 bool Game::getReplayStatus() {
