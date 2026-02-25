@@ -12,18 +12,13 @@
 
 class Logging {
     public:
-        static void printGameIntro() {
-            std::cout << "****** Rock-Paper-Scissors Game ******\n";
-        }
-
-        static void printGameOutro() {
-            std::cout << "********* Thanks for playing! ********\n";
-        }
+        static void printGameIntro() { std::cout << "****** Rock-Paper-Scissors Game ******\n"; }
+        static void printGameOutro() { std::cout << "********* Thanks for playing! ********\n"; }
 };
 
 class Utils {
     public:
-        static int getRandomNumber(int range) {
+        static int getRandomNumber(const int &range) {
             int num;
 
             srand(time(NULL));
@@ -37,7 +32,7 @@ class Game {
         static void playRockPaperScissors();
         static char getPlayerMove();
         static char getComputerMove();
-        static std::string getMoveLong(char move);
+        static std::string getMoveLong(const char &move);
         static bool getReplayStatus();
         static void printGameResult(const char &player, const char &computer);
 };

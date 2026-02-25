@@ -20,17 +20,11 @@ int main() {
 }
 
 void Game::playRockPaperScissors() {
-    char playerMove;
-    playerMove = Game::getPlayerMove();
+    char playerMove = Game::getPlayerMove();
+    std::string playerMoveLong = Game::getMoveLong(playerMove);
 
-    std::string playerMoveLong;
-    playerMoveLong = Game::getMoveLong(playerMove);
-
-    char computerMove;
-    computerMove = Game::getComputerMove();
-
-    std::string computerMoveLong;
-    computerMoveLong = Game::getMoveLong(computerMove);
+    char computerMove = Game::getComputerMove();
+    std::string computerMoveLong = Game::getMoveLong(computerMove);
 
     std::cout << "\nYour move: " << playerMoveLong << "\n";
     std::cout << "Computer's move: " << computerMoveLong << "\n";
@@ -59,9 +53,8 @@ char Game::getPlayerMove() {
 }
 
 char Game::getComputerMove() {
-    int random;
+    int random = Utils::getRandomNumber(3);
 
-    random = Utils::getRandomNumber(3);
     switch (random) {
         case 1:
             return 'r';
@@ -74,7 +67,7 @@ char Game::getComputerMove() {
     return 'n';
 }
 
-std::string Game::getMoveLong(char move) {
+std::string Game::getMoveLong(const char &move) {
     switch (move) {
         case 'r':
             return "Rock";
