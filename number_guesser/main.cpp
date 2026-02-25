@@ -24,11 +24,8 @@ int main() {
 }
 
 void Game::playNumberGuesser() {
-    int range;
-    range = Utils::readNumber("Enter a number range: ");
-
-    int computerNumber;
-    computerNumber = Utils::getRandomNumber(range);
+    int range = Utils::readNumber("Enter a number range: ");
+    int computerNumber = Utils::getRandomNumber(range);
 
     int guess;
     do {

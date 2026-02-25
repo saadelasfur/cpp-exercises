@@ -12,18 +12,13 @@
 
 class Logging {
     public:
-        static void printGameIntro() {
-            std::cout << "------ Number Guesser Game ------\n";
-        }
-
-        static void printGameOutro() {
-            std::cout << "------ Thanks for playing! ------\n";
-        }
+        static void printGameIntro() { std::cout << "------ Number Guesser Game ------\n"; }
+        static void printGameOutro() { std::cout << "------ Thanks for playing! ------\n"; }
 };
 
 class Utils {
     public:
-        static int getRandomNumber(int range) {
+        static int getRandomNumber(const int &range) {
             int num;
 
             srand(time(NULL));
