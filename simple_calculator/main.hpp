@@ -8,6 +8,12 @@
 
 #include <iostream>
 
+class Logging {
+    public:
+        static void printIntro() { std::cout << "------- Calculator -------\n"; }
+        static void printOutro() { std::cout << "--------------------------\n"; }
+};
+
 class Utils {
     public:
         static double readNumber(const std::string &prompt) {
@@ -26,11 +32,11 @@ class Utils {
             }
         }
 
-        static char getOperator() {
+        static char getOperator(const std::string &prompt) {
             char opr;
 
             do {
-                std::cout << "Enter the operator (+ - * /): ";
+                std::cout << prompt;
                 std::cin >> opr;
 
                 if (opr != '+' && opr != '-' && opr != '*' && opr != '/') {
@@ -44,7 +50,7 @@ class Utils {
 class Calculator {
     public:
         static void simpleCalculator();
-        static double getResult(double firstNum, char opr, double secondNum);
+        static double getResult(const double &firstNum, const char &opr, const double &secondNum);
 };
 
 #endif // MAIN_HPP

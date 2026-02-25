@@ -13,26 +13,24 @@ int main() {
 }
 
 void Calculator::simpleCalculator() {
-    std::cout << "----- Calculator -----\n";
+    Logging::printIntro();
     std::cout << "Supported operations: + - * /\n\n";
 
-    const double firstNum = Utils::readNumber("Enter first number: ");
-    const char opr = Utils::getOperator();
-    const double secondNum = Utils::readNumber("Enter second number: ");
-
-    double result;
+    double firstNum = Utils::readNumber("Enter first number: ");
+    char opr = Utils::getOperator("Enter the operator (+ - * /): ");
+    double secondNum = Utils::readNumber("Enter second number: ");
 
     if (opr == '/' && (firstNum == double(0) || secondNum == double(0))) {
         std::cerr << "Error: Division by zero!\n";
         return;
     }
 
-    result = Calculator::getResult(firstNum, opr, secondNum);
+    double result = Calculator::getResult(firstNum, opr, secondNum);
     std::cout << "\nResult: " << firstNum << " " << opr << " " << secondNum << " = " << result << "\n";
-    std::cout << "----------------------\n";
+    Logging::printOutro();
 }
 
-double Calculator::getResult(double firstNum, char opr, double secondNum) {
+double Calculator::getResult(const double &firstNum, const char &opr, const double &secondNum) {
     switch (opr) {
         case '+':
             return firstNum + secondNum;
