@@ -114,7 +114,12 @@ int Game::getPlayerMove() {
 
     do {
         std::cout << "\nEnter your move: ";
-        std::cin >> move;
+        if (!(std::cin >> move)) {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            std::cout << "Please enter a number!\n";
+            continue;
+        }
 
         if (move < 1 || move > 9)
             std::cout << "Invalid move!\n";
