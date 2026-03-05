@@ -5,6 +5,7 @@ A collection of small C++ projects and programs.
 - **Number Guesser game**
 - **Rock Paper Scissors game**
 - **Simple Calculator app**
+- **Tic Tac Toe game**
 
 ## Requirements
 - C++ compiler (g++)

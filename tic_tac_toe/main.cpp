@@ -1,0 +1,157 @@
+/*
+ * Tic-Tac-Toe Game
+ * @saadelasfur
+ */
+
+#include <iostream>
+#include <string>
+#include "main.hpp"
+
+int main() {
+    Logging::printGameIntro();
+    Game::playTicTacToe();
+    Logging::printGameOutro();
+    return 0;
+}
+
+char board[9] = {'1', '2', '3', '4', '5', '6', '7', '8', '9'};
+
+void Game::printBoard() {
+    const std::string empty   = "       |       |       \n";
+    const std::string divider = "-------|-------|-------\n";
+
+    std::cout << "\n";
+    for (int i = 0; i < 9; i += 3) {
+        std::cout << empty
+                  << "   " << board[i] << "   |   " << board[i+1] << "   |   " << board[i+2] << "   \n"
+                  << empty;
+
+        if (i < 6)
+            std::cout << divider;
+    }
+}
+
+void Game::playTicTacToe() {
+    const char playerSymbol = Game::getPlayerSymbol();
+    const char computerSymbol = Game::getComputerSymbol(playerSymbol);
+    int playerMove = -1;
+    int computerMove = -1;
+
+    while (true) {
+        Game::printBoard();
+
+        if (playerMove != -1)
+            std::cout << "Your last move: " << (playerMove + 1) << "\n";
+        if (computerMove != -1)
+            std::cout << "Computer's last move: " << (computerMove + 1) << "\n";
+
+        playerMove = Game::getPlayerMove();
+        board[playerMove] = playerSymbol;
+
+        if (Game::checkWinner(playerSymbol)) {
+            Game::printBoard();
+            std::cout << "You win!\n";
+            return;
+        }
+        if (Game::isGameComplete()) {
+            Game::printBoard();
+            std::cout << "It's a draw!\n";
+            return;
+        }
+
+        computerMove = Game::getComputerMove();
+        board[computerMove] = computerSymbol;
+
+        if (Game::checkWinner(computerSymbol)) {
+            Game::printBoard();
+            std::cout << "Computer wins!\n";
+            return;
+        }
+        if (Game::isGameComplete()) {
+            Game::printBoard();
+            std::cout << "It's a draw!\n";
+            return;
+        }
+    }
+}
+
+char Game::getPlayerSymbol() {
+    char symbol = 'N';
+
+    do {
+        std::cout << "Enter your symbol choice (X-O): ";
+        std::cin >> symbol;
+        symbol = std::toupper(symbol);
+
+        if (symbol != 'X' && symbol != 'O')
+            std::cout << "Invalid input!\n";
+    } while (symbol != 'X' && symbol != 'O');
+
+    return symbol;
+}
+
+char Game::getComputerSymbol(const char &playerSymbol) {
+    switch (playerSymbol) {
+        case 'X':
+            return 'O';
+        case 'O':
+            return 'X';
+    }
+
+    return 'N';
+}
+
+int Game::getPlayerMove() {
+    int move;
+    bool validMove = false;
+
+    do {
+        std::cout << "\nEnter your move: ";
+        std::cin >> move;
+
+        if (move < 1 || move > 9)
+            std::cout << "Invalid move!\n";
+        else if (board[move - 1] == 'X' || board[move - 1] == 'O')
+            std::cout << "Cell already taken!\n";
+        else
+            validMove = true;
+
+    } while (!validMove);
+
+    return move - 1;
+}
+
+int Game::getComputerMove() {
+    int move;
+
+    do {
+        move = Utils::getRandomNumber(9);
+    } while (board[move] == 'X' || board[move] == 'O');
+
+    return move;
+}
+
+bool Game::isGameComplete() {
+    for (int move = 0; move <= 8; move++) {
+        if (board[move] != 'X' && board[move] != 'O')
+            return false;
+    }
+
+    return true;
+}
+
+bool Game::checkWinner(const char &symbol) {
+    int wins[8][3] = {
+        {0,1,2}, {3,4,5}, {6,7,8},
+        {0,3,6}, {1,4,7}, {2,5,8},
+        {0,4,8}, {2,4,6}
+    };
+
+    for (auto &line : wins) {
+        if (board[line[0]] == symbol &&
+            board[line[1]] == symbol &&
+            board[line[2]] == symbol)
+            return true;
+    }
+    return false;
+}

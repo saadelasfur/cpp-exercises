@@ -1,0 +1,39 @@
+/*
+ * Tic-Tac-Toe Game
+ * @saadelasfur
+ */
+
+#ifndef MAIN_HPP
+#define MAIN_HPP
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+class Logging {
+    public:
+        static void printGameIntro() { std::cout << "********** Tic-Tac-Toe Game **********\n"; }
+        static void printGameOutro() { std::cout << "********* Thanks for playing! ********\n"; }
+};
+
+class Utils {
+    public:
+        static int getRandomNumber(const int &range) {
+            srand(time(NULL));
+            return (rand() % range);
+        }
+};
+
+class Game {
+    public:
+        static void printBoard();
+        static void playTicTacToe();
+        static char getPlayerSymbol();
+        static char getComputerSymbol(const char &playerSymbol);
+        static int getPlayerMove();
+        static int getComputerMove();
+        static bool isGameComplete();
+        static bool checkWinner(const char &symbol);
+};
+
+#endif // MAIN_HPP
