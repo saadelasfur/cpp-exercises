@@ -8,8 +8,13 @@
 #include "main.hpp"
 
 int main() {
+    bool playAgain = false;
+
     Logging::printGameIntro();
-    Game::playTicTacToe();
+    do {
+        Game::playTicTacToe();
+        playAgain = Game::getReplayStatus();
+    } while (playAgain);
     Logging::printGameOutro();
     return 0;
 }
@@ -154,4 +159,21 @@ bool Game::checkWinner(const char &symbol) {
             return true;
     }
     return false;
+}
+
+bool Game::getReplayStatus() {
+    std::string answer;
+
+    do {
+        std::cout << "\nDo you want to play again? (y/n): ";
+        std::cin >> answer;
+
+        if (answer == "y" || answer == "Y") {
+            return true;
+        } else if (answer == "n" || answer == "N") {
+            return false;
+        } else {
+            std::cout << "Invalid input. Please enter 'y' or 'n'\n";
+        }
+    } while (true);
 }

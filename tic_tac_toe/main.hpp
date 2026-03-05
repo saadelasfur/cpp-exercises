@@ -34,6 +34,7 @@ class Game {
         static int getComputerMove();
         static bool isGameComplete();
         static bool checkWinner(const char &symbol);
+        static bool getReplayStatus();
 };
 
 #endif // MAIN_HPP
