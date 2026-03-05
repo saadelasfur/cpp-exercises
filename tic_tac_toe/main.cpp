@@ -42,6 +42,8 @@ void Game::playTicTacToe() {
     int playerMove = -1;
     int computerMove = -1;
 
+    Game::resetBoard();
+
     while (true) {
         Game::printBoard();
 
@@ -176,4 +178,9 @@ bool Game::getReplayStatus() {
             std::cout << "Invalid input. Please enter 'y' or 'n'\n";
         }
     } while (true);
+}
+
+void Game::resetBoard() {
+    for (int i = 0; i < 9; i++)
+        board[i] = '1' + i;
 }

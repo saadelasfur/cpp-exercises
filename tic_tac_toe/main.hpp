@@ -35,6 +35,7 @@ class Game {
         static bool isGameComplete();
         static bool checkWinner(const char &symbol);
         static bool getReplayStatus();
+        static void resetBoard();
 };
 
 #endif // MAIN_HPP
