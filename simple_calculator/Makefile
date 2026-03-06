@@ -3,11 +3,8 @@ CXXFLAGS = -Wall -Wextra
 
 all: out/simple_calculator
 
-out/obj/main.o: main.cpp main.hpp
-	mkdir -p out/obj
-	$(CXX) $(CXXFLAGS) -c -o $@ $<
-
-out/simple_calculator: out/obj/main.o
+out/simple_calculator: main.cpp main.hpp
+	mkdir -p out
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
 run: out/simple_calculator
