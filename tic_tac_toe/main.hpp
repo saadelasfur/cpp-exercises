@@ -28,10 +28,12 @@ class Game {
     public:
         static void printBoard();
         static void playTicTacToe();
-        static char getPlayerSymbol();
-        static char getComputerSymbol(const char &playerSymbol);
-        static int getPlayerMove();
-        static int getComputerMove();
+        static void playVsComputer();
+        static void playVsOpponent();
+        static char getPlayerSymbol(const std::string &prompt);
+        static char getOpponentSymbol(const char &playerSymbol);
+        static int getPlayerMove(const std::string &prompt);
+        static int getRandomMove();
         static bool isGameComplete();
         static bool checkWinner(const char &symbol);
         static bool getReplayStatus();

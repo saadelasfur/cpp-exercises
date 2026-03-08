@@ -37,10 +37,38 @@ void Game::printBoard() {
 }
 
 void Game::playTicTacToe() {
-    const char playerSymbol = Game::getPlayerSymbol();
-    const char computerSymbol = Game::getComputerSymbol(playerSymbol);
+    int playingChoice;
+
+    while (true) {
+        std::cout << "1. Play vs computer\n"
+                  << "2. Play vs opponent (two players)\n"
+                  << "\nEnter your playing choice (1/2): ";
+
+        if (std::cin >> playingChoice) {
+            if (playingChoice == 1) {
+                Game::playVsComputer();
+                break;
+            } else if (playingChoice == 2) {
+                Game::playVsOpponent();
+                break;
+            }
+        } else {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+        }
+
+        std::cout << "Invalid input!\n\n";
+    }
+}
+
+void Game::playVsComputer() {
+    const char playerSymbol = Game::getPlayerSymbol("Enter your symbol choice (X-O): ");
+    const char computerSymbol = Game::getOpponentSymbol(playerSymbol);
     int playerMove = -1;
     int computerMove = -1;
+
+    std::cout << "\nYour symbol: " << playerSymbol << "\n"
+              << "Computer's symbol: " << computerSymbol << "\n";
 
     Game::resetBoard();
 
@@ -52,7 +80,7 @@ void Game::playTicTacToe() {
         if (computerMove != -1)
             std::cout << "Computer's last move: " << (computerMove + 1) << "\n";
 
-        playerMove = Game::getPlayerMove();
+        playerMove = Game::getPlayerMove("\nEnter your move: ");
         board[playerMove] = playerSymbol;
 
         if (Game::checkWinner(playerSymbol)) {
@@ -66,7 +94,7 @@ void Game::playTicTacToe() {
             return;
         }
 
-        computerMove = Game::getComputerMove();
+        computerMove = Game::getRandomMove();
         board[computerMove] = computerSymbol;
 
         if (Game::checkWinner(computerSymbol)) {
@@ -82,11 +110,60 @@ void Game::playTicTacToe() {
     }
 }
 
-char Game::getPlayerSymbol() {
+void Game::playVsOpponent() {
+    const char playerSymbol = Game::getPlayerSymbol("Enter Player 1's symbol choice (X-O): ");
+    const char opponentSymbol = Game::getOpponentSymbol(playerSymbol);
+    int playerMove = -1;
+    int opponentMove = -1;
+
+    std::cout << "\nPlayer 1's symbol: " << playerSymbol << "\n"
+              << "Player 2's symbol: " << opponentSymbol << "\n";
+
+    Game::resetBoard();
+
+    while (true) {
+        Game::printBoard();
+
+        if (playerMove != -1)
+            std::cout << "Player 1's last move: " << (playerMove + 1) << "\n";
+        if (opponentMove != -1)
+            std::cout << "Player 2's last move: " << (opponentMove + 1) << "\n";
+
+        playerMove = Game::getPlayerMove("\nEnter your move (Player 1): ");
+        board[playerMove] = playerSymbol;
+
+        if (Game::checkWinner(playerSymbol)) {
+            Game::printBoard();
+            std::cout << "Player 1 wins!\n";
+            return;
+        }
+        if (Game::isGameComplete()) {
+            Game::printBoard();
+            std::cout << "It's a draw!\n";
+            return;
+        }
+
+        opponentMove = Game::getPlayerMove("Enter your move (Player 2): ");
+        board[opponentMove] = opponentSymbol;
+
+        if (Game::checkWinner(opponentSymbol)) {
+            Game::printBoard();
+            std::cout << "Player 2 wins!\n";
+            return;
+        }
+        if (Game::isGameComplete()) {
+            Game::printBoard();
+            std::cout << "It's a draw!\n";
+            return;
+        }
+    }
+}
+
+char Game::getPlayerSymbol(const std::string &prompt) {
     char symbol = 'N';
 
     do {
-        std::cout << "Enter your symbol choice (X-O): ";
+        std::cout << prompt;
         std::cin >> symbol;
         symbol = std::toupper(symbol);
 
@@ -97,7 +174,7 @@ char Game::getPlayerSymbol() {
     return symbol;
 }
 
-char Game::getComputerSymbol(const char &playerSymbol) {
+char Game::getOpponentSymbol(const char &playerSymbol) {
     switch (playerSymbol) {
         case 'X':
             return 'O';
@@ -108,12 +185,12 @@ char Game::getComputerSymbol(const char &playerSymbol) {
     return 'N';
 }
 
-int Game::getPlayerMove() {
+int Game::getPlayerMove(const std::string &prompt) {
     int move;
     bool validMove = false;
 
     do {
-        std::cout << "\nEnter your move: ";
+        std::cout << prompt;
         if (!(std::cin >> move)) {
             std::cin.clear();
             std::cin.ignore(10000, '\n');
@@ -133,7 +210,7 @@ int Game::getPlayerMove() {
     return move - 1;
 }
 
-int Game::getComputerMove() {
+int Game::getRandomMove() {
     int move;
 
     do {
