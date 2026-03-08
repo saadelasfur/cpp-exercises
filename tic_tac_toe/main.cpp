@@ -34,15 +34,16 @@ void Game::printBoard() {
         if (i < 6)
             std::cout << divider;
     }
+    std::cout << "\n";
 }
 
 void Game::playTicTacToe() {
     int playingChoice;
 
     while (true) {
-        std::cout << "1. Play vs computer\n"
-                  << "2. Play vs opponent (two players)\n"
-                  << "\nEnter your playing choice (1/2): ";
+        std::cout << "1. Play vs. computer\n"
+                  << "2. Play vs. opponent (two players)\n"
+                  << "\nEnter your choice (1 or 2): ";
 
         if (std::cin >> playingChoice) {
             if (playingChoice == 1) {
@@ -57,12 +58,12 @@ void Game::playTicTacToe() {
             std::cin.ignore(10000, '\n');
         }
 
-        std::cout << "Invalid input!\n\n";
+        std::cout << "Invalid input! Please enter 1 or 2.\n\n";
     }
 }
 
 void Game::playVsComputer() {
-    const char playerSymbol = Game::getPlayerSymbol("Enter your symbol choice (X-O): ");
+    const char playerSymbol = Game::getPlayerSymbol("Choose your symbol (X or O): ");
     const char computerSymbol = Game::getOpponentSymbol(playerSymbol);
     int playerMove = -1;
     int computerMove = -1;
@@ -80,7 +81,7 @@ void Game::playVsComputer() {
         if (computerMove != -1)
             std::cout << "Computer's last move: " << (computerMove + 1) << "\n";
 
-        playerMove = Game::getPlayerMove("\nEnter your move: ");
+        playerMove = Game::getPlayerMove("\nEnter your move (1-9): ");
         board[playerMove] = playerSymbol;
 
         if (Game::checkWinner(playerSymbol)) {
@@ -94,6 +95,7 @@ void Game::playVsComputer() {
             return;
         }
 
+        std::cout << "Computer is thinking...\n";
         computerMove = Game::getRandomMove();
         board[computerMove] = computerSymbol;
 
@@ -111,7 +113,7 @@ void Game::playVsComputer() {
 }
 
 void Game::playVsOpponent() {
-    const char playerSymbol = Game::getPlayerSymbol("Enter Player 1's symbol choice (X-O): ");
+    const char playerSymbol = Game::getPlayerSymbol("Player 1 — choose your symbol (X or O): ");
     const char opponentSymbol = Game::getOpponentSymbol(playerSymbol);
     int playerMove = -1;
     int opponentMove = -1;
@@ -129,7 +131,7 @@ void Game::playVsOpponent() {
         if (opponentMove != -1)
             std::cout << "Player 2's last move: " << (opponentMove + 1) << "\n";
 
-        playerMove = Game::getPlayerMove("\nEnter your move (Player 1): ");
+        playerMove = Game::getPlayerMove("\nPlayer 1 — enter your move (1-9): ");
         board[playerMove] = playerSymbol;
 
         if (Game::checkWinner(playerSymbol)) {
@@ -143,7 +145,7 @@ void Game::playVsOpponent() {
             return;
         }
 
-        opponentMove = Game::getPlayerMove("Enter your move (Player 2): ");
+        opponentMove = Game::getPlayerMove("Player 2 — enter your move (1-9): ");
         board[opponentMove] = opponentSymbol;
 
         if (Game::checkWinner(opponentSymbol)) {
@@ -168,7 +170,7 @@ char Game::getPlayerSymbol(const std::string &prompt) {
         symbol = std::toupper(symbol);
 
         if (symbol != 'X' && symbol != 'O')
-            std::cout << "Invalid input!\n";
+            std::cout << "Invalid input! Please enter X or O.\n";
     } while (symbol != 'X' && symbol != 'O');
 
     return symbol;
@@ -194,14 +196,14 @@ int Game::getPlayerMove(const std::string &prompt) {
         if (!(std::cin >> move)) {
             std::cin.clear();
             std::cin.ignore(10000, '\n');
-            std::cout << "Please enter a number!\n";
+            std::cout << "Invalid input! Please enter a number between 1 and 9.\n";
             continue;
         }
 
         if (move < 1 || move > 9)
-            std::cout << "Invalid move!\n";
+            std::cout << "Invalid move! Please enter a number between 1 and 9.\n";
         else if (board[move - 1] == 'X' || board[move - 1] == 'O')
-            std::cout << "Cell already taken!\n";
+            std::cout << "That cell is already taken! Choose another.\n";
         else
             validMove = true;
 
@@ -249,7 +251,7 @@ bool Game::getReplayStatus() {
     std::string answer;
 
     do {
-        std::cout << "\nDo you want to play again? (y/n): ";
+        std::cout << "\nWould you like to play again? (y/n): ";
         std::cin >> answer;
 
         if (answer == "y" || answer == "Y") {
@@ -257,7 +259,7 @@ bool Game::getReplayStatus() {
         } else if (answer == "n" || answer == "N") {
             return false;
         } else {
-            std::cout << "Invalid input. Please enter 'y' or 'n'\n";
+            std::cout << "Invalid input! Please enter 'y' or 'n'.\n";
         }
     } while (true);
 }
