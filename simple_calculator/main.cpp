@@ -8,12 +8,13 @@
 #include "main.hpp"
 
 int main() {
+    Logging::printIntro();
     Calculator::simpleCalculator();
+    Logging::printOutro();
     return 0;
 }
 
 void Calculator::simpleCalculator() {
-    Logging::printIntro();
     std::cout << "Supported operations: + - * /\n\n";
 
     double firstNum = Utils::readNumber("Enter first number: ");
@@ -27,7 +28,6 @@ void Calculator::simpleCalculator() {
 
     double result = Calculator::getResult(firstNum, opr, secondNum);
     std::cout << "\nResult: " << firstNum << " " << opr << " " << secondNum << " = " << result << "\n";
-    Logging::printOutro();
 }
 
 double Calculator::getResult(const double &firstNum, const char &opr, const double &secondNum) {

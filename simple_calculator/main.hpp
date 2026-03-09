@@ -39,9 +39,8 @@ class Utils {
                 std::cout << prompt;
                 std::cin >> opr;
 
-                if (opr != '+' && opr != '-' && opr != '*' && opr != '/') {
+                if (opr != '+' && opr != '-' && opr != '*' && opr != '/')
                     std::cout << "Invalid input!\n";
-                }
             } while (opr != '+' && opr != '-' && opr != '*' && opr != '/');
             return opr;
         }
