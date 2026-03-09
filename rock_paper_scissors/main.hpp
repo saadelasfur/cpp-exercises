@@ -19,11 +19,8 @@ class Logging {
 class Utils {
     public:
         static int getRandomNumber(const int &range) {
-            int num;
-
             srand(time(NULL));
-            num = (rand() % range) + 1;
-            return num;
+            return (rand() % range) + 1;
         }
 };
 
