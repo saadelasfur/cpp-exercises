@@ -20,7 +20,7 @@ class Utils {
     public:
         static int getRandomNumber(const int &range) {
             srand(time(NULL));
-            return (rand() % range);
+            return (rand() % range) + 1;
         }
 };
 

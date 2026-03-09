@@ -217,9 +217,9 @@ int Game::getRandomMove() {
 
     do {
         move = Utils::getRandomNumber(9);
-    } while (board[move] == 'X' || board[move] == 'O');
+    } while (board[move - 1] == 'X' || board[move - 1] == 'O');
 
-    return move;
+    return move - 1;
 }
 
 bool Game::isGameComplete() {
@@ -238,7 +238,7 @@ bool Game::checkWinner(const char &symbol) {
         {0,4,8}, {2,4,6}
     };
 
-    for (auto &line : wins) {
+    for (const auto &line : wins) {
         if (board[line[0]] == symbol &&
             board[line[1]] == symbol &&
             board[line[2]] == symbol)
@@ -250,21 +250,20 @@ bool Game::checkWinner(const char &symbol) {
 bool Game::getReplayStatus() {
     std::string answer;
 
-    do {
+    while (true) {
         std::cout << "\nWould you like to play again? (y/n): ";
         std::cin >> answer;
 
-        if (answer == "y" || answer == "Y") {
+        if (answer == "y" || answer == "Y")
             return true;
-        } else if (answer == "n" || answer == "N") {
+        else if (answer == "n" || answer == "N")
             return false;
-        } else {
+        else
             std::cout << "Invalid input! Please enter 'y' or 'n'.\n";
-        }
-    } while (true);
+    }
 }
 
 void Game::resetBoard() {
-    for (int i = 0; i < 9; i++)
+    for (int i = 0; i <= 8; i++)
         board[i] = '1' + i;
 }
