@@ -19,11 +19,8 @@ class Logging {
 class Utils {
     public:
         static int getRandomNumber(const int &range) {
-            int num;
-
             srand(time(NULL));
-            num = (rand() % range) + 1;
-            return num;
+            return (rand() % range) + 1;
         }
 
         static int readNumber(const std::string &prompt) {
@@ -33,9 +30,8 @@ class Utils {
                 std::cout << prompt;
 
                 if (std::cin >> value) {
-                    if (value >= 0) {
+                    if (value >= 0)
                         return value;
-                    }
                     std::cout << "Input must be greater than or equal to zero!\n";
                 } else {
                     std::cin.clear();

@@ -8,17 +8,13 @@
 #include "main.hpp"
 
 int main() {
-    bool playAgain;
+    bool playAgain = false;
 
     Logging::printGameIntro();
-    while (true) {
+    do {
         Game::playNumberGuesser();
-
         playAgain = Game::getReplayStatus();
-        if (!playAgain) {
-            break;
-        }
-    }
+    } while (playAgain);
     Logging::printGameOutro();
     return 0;
 }
@@ -30,9 +26,8 @@ void Game::playNumberGuesser() {
     int guess;
     do {
         guess = Utils::readNumber("Enter your guess: ");
-        if (guess > range) {
+        if (guess > range)
             std::cout << "Input must be between 0 and " << range << "!\n";
-        }
     } while (guess > range);
 
     std::cout << "\nYour number: " << guess << "\n";
@@ -46,16 +41,15 @@ void Game::playNumberGuesser() {
 bool Game::getReplayStatus() {
     std::string answer;
 
-    do {
+    while (true) {
         std::cout << "\nDo you want to play again? (y/n): ";
         std::cin >> answer;
 
-        if (answer == "y" || answer == "Y") {
+        if (answer == "y" || answer == "Y")
             return true;
-        } else if (answer == "n" || answer == "N") {
+        else if (answer == "n" || answer == "N")
             return false;
-        } else {
+        else
             std::cout << "Invalid input. Please enter 'y' or 'n'\n";
-        }
-    } while (true);
+    }
 }
