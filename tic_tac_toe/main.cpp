@@ -248,15 +248,16 @@ bool Game::checkWinner(const char &symbol) {
 }
 
 bool Game::getReplayStatus() {
-    std::string answer;
+    char answer;
 
     while (true) {
         std::cout << "\nWould you like to play again? (y/n): ";
         std::cin >> answer;
+        answer = std::tolower(answer);
 
-        if (answer == "y" || answer == "Y")
+        if (answer == 'y')
             return true;
-        else if (answer == "n" || answer == "N")
+        else if (answer == 'n')
             return false;
         else
             std::cout << "Invalid input! Please enter 'y' or 'n'.\n";
