@@ -4,7 +4,6 @@
  */
 
 #include <iostream>
-#include <string>
 #include "main.hpp"
 
 int main() {
@@ -13,7 +12,7 @@ int main() {
     Logging::printGameIntro();
     do {
         Game::playNumberGuesser();
-        playAgain = Game::getReplayStatus();
+        playAgain = Utils::getReplayStatus();
     } while (playAgain);
     Logging::printGameOutro();
     return 0;
@@ -36,21 +35,4 @@ void Game::playNumberGuesser() {
     (guess == computerNumber)
         ? std::cout << "Your guess is correct!\n"
         : std::cout << "Your guess is incorrect!\n";
-}
-
-bool Game::getReplayStatus() {
-    char answer;
-
-    while (true) {
-        std::cout << "\nDo you want to play again? (y/n): ";
-        std::cin >> answer;
-        answer = std::tolower(answer);
-
-        if (answer == 'y')
-            return true;
-        else if (answer == 'n')
-            return false;
-        else
-            std::cout << "Invalid input. Please enter 'y' or 'n'\n";
-    }
 }
