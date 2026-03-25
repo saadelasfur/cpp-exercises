@@ -13,7 +13,7 @@ int main() {
     Logging::printGameIntro();
     do {
         Game::playTicTacToe();
-        playAgain = Game::getReplayStatus();
+        playAgain = Utils::getReplayStatus();
     } while (playAgain);
     Logging::printGameOutro();
     return 0;
@@ -35,6 +35,11 @@ void Game::printBoard() {
             std::cout << divider;
     }
     std::cout << "\n";
+}
+
+void Game::resetBoard() {
+    for (int i = 0; i <= 8; i++)
+        board[i] = '1' + i;
 }
 
 void Game::playTicTacToe() {
@@ -245,26 +250,4 @@ bool Game::checkWinner(const char &symbol) {
             return true;
     }
     return false;
-}
-
-bool Game::getReplayStatus() {
-    char answer;
-
-    while (true) {
-        std::cout << "\nWould you like to play again? (y/n): ";
-        std::cin >> answer;
-        answer = std::tolower(answer);
-
-        if (answer == 'y')
-            return true;
-        else if (answer == 'n')
-            return false;
-        else
-            std::cout << "Invalid input! Please enter 'y' or 'n'.\n";
-    }
-}
-
-void Game::resetBoard() {
-    for (int i = 0; i <= 8; i++)
-        board[i] = '1' + i;
 }

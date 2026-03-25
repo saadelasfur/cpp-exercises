@@ -7,37 +7,51 @@
 #define MAIN_HPP
 
 #include <iostream>
+#include <string>
 #include <cstdlib>
 #include <ctime>
 
-class Logging {
-    public:
-        static void printGameIntro() { std::cout << "********** Tic-Tac-Toe Game **********\n"; }
-        static void printGameOutro() { std::cout << "********* Thanks for playing! ********\n"; }
-};
+namespace Logging {
+    void printGameIntro() { std::cout << "********** Tic-Tac-Toe Game **********\n"; }
+    void printGameOutro() { std::cout << "********* Thanks for playing! ********\n"; }
+}
 
-class Utils {
-    public:
-        static int getRandomNumber(const int &range) {
-            srand(time(NULL));
-            return (rand() % range) + 1;
+namespace Utils {
+    int getRandomNumber(const int &range) {
+        srand(time(NULL));
+        return (rand() % range) + 1;
+    }
+
+    bool getReplayStatus() {
+        char answer;
+
+        while (true) {
+            std::cout << "\nWould you like to play again? (y/n): ";
+            std::cin >> answer;
+            answer = std::tolower(answer);
+
+            if (answer == 'y')
+                return true;
+            else if (answer == 'n')
+                return false;
+            else
+                std::cout << "Invalid input! Please enter 'y' or 'n'.\n";
         }
-};
+    }
+}
 
-class Game {
-    public:
-        static void printBoard();
-        static void playTicTacToe();
-        static void playVsComputer();
-        static void playVsOpponent();
-        static char getPlayerSymbol(const std::string &prompt);
-        static char getOpponentSymbol(const char &playerSymbol);
-        static int getPlayerMove(const std::string &prompt);
-        static int getRandomMove();
-        static bool isGameComplete();
-        static bool checkWinner(const char &symbol);
-        static bool getReplayStatus();
-        static void resetBoard();
-};
+namespace Game {
+    void printBoard();
+    void resetBoard();
+    void playTicTacToe();
+    void playVsComputer();
+    void playVsOpponent();
+    char getPlayerSymbol(const std::string &prompt);
+    char getOpponentSymbol(const char &playerSymbol);
+    int getPlayerMove(const std::string &prompt);
+    int getRandomMove();
+    bool isGameComplete();
+    bool checkWinner(const char &symbol);
+}
 
 #endif // MAIN_HPP
