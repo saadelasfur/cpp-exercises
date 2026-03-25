@@ -27,7 +27,11 @@ void Calculator::simpleCalculator() {
     }
 
     double result = Calculator::getResult(firstNum, opr, secondNum);
-    std::cout << "\nResult: " << firstNum << " " << opr << " " << secondNum << " = " << result << "\n";
+    std::cout << "\nResult: "
+              << firstNum << " "
+              << opr << " "
+              << secondNum << " = "
+              << result << "\n";
 }
 
 double Calculator::getResult(const double &firstNum, const char &opr, const double &secondNum) {
